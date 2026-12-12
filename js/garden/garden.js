@@ -226,6 +226,7 @@ export class Garden {
     this.w = Math.max(1, r.width);
     this.h = Math.max(1, r.height);
     this.dpr = dpr;
+    this.ceil = this.opts.ceiling?.(r) ?? null;  // canvas y no plant may grow past
     this.canvas.width = Math.round(this.w * dpr);
     this.canvas.height = Math.round(this.h * dpr);
     this.draw();
@@ -239,9 +240,12 @@ export class Garden {
   place(rec) {
     const ground = this.groundY();
     const base = Math.min(2.2, Math.max(0.95, this.h / (this.w < 700 ? 300 : 350)));
-    const scale = base * (1 - 0.3 * rec.d);
+    let scale = base * (1 - 0.3 * rec.d);
     const [l, r] = this.plot();
-    return { x: l + rec.x * (r - l), y: ground - 4 - rec.d * Math.min(40, this.h * 0.07), scale };
+    const y = ground - 4 - rec.d * Math.min(40, this.h * 0.07);
+    const top = rec.plant.bounds.minY;
+    if (this.ceil != null && top < 0) scale = Math.min(scale, Math.max(0.3, (y - this.ceil) / -top));
+    return { x: l + rec.x * (r - l), y, scale };
   }
 
   groundY() { return this.h - Math.min(34, this.h * 0.1); }

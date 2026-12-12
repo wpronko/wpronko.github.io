@@ -19,12 +19,16 @@
   min-height: min(760px, 92vh);
   border-top: 1px solid var(--ink);
 }
-.plate { grid-column: 1 / span 8; grid-row: 1; position: relative; z-index: 3; margin: clamp(14px, 2.4vw, 30px) 0 clamp(8px, 1.4vw, 16px); pointer-events: none; }
-.plate-mark svg { width: 100%; height: auto; overflow: visible; color: var(--red); }
+/* "Portfolio" runs the full measure with its baseline on the double rule; the
+   SVG is cut tight to the ink, and its descender is 5.57% of its width, so that
+   negative margin drops the f's tail through the rule. The garden is drawn in
+   front of it, so tall flowers rise over the foot of "folio" (main.js caps how far). */
+.plate { grid-column: 1 / -1; grid-row: 1; position: relative; z-index: 1; margin: clamp(18px, 2.8vw, 36px) 0 -5.57%; pointer-events: none; }
+.plate-mark svg { display: block; width: 100%; height: auto; overflow: visible; color: var(--red); }
 .plate-mark .wm-letters { fill: var(--red); }
 .plate-rule { grid-column: 1 / -1; grid-row: 2; border: 0; border-top: 4px double var(--ink); margin: 0; position: relative; z-index: 0; }
 .intro { grid-column: 1 / span 5; grid-row: 3; position: relative; z-index: 3; padding: clamp(22px, 3vw, 38px) 0 40px; align-self: start; }
-.lede { font-size: clamp(21px, 2vw, 26px); line-height: 1.32; max-width: 30ch; }
+.lede { font-size: clamp(21px, 2vw, 26px); line-height: 1.32; max-width: 30ch; text-wrap: pretty; }
 .intro-links { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 18px; font-weight: 650; }
 .intro-aside { margin-top: 30px; font-size: 14.5px; color: var(--ink-2); max-width: 33ch; }
 
@@ -32,7 +36,7 @@
 .garden {
   grid-column: 1 / -1; grid-row: 1 / 5;
   margin-inline: calc(-1 * var(--bleed));
-  position: relative; z-index: 1;
+  position: relative; z-index: 2;
   display: flex; flex-direction: column;
 }
 .garden-bed { flex: 1; position: relative; min-height: 420px; }
@@ -72,7 +76,7 @@ section { scroll-margin-top: 10px; }
 @media (max-width: 860px) {
   .front { grid-template-rows: auto auto auto auto; min-height: 0; }
   .plate { grid-column: 1 / -1; }
-  .intro { grid-column: 1 / -1; padding-bottom: 8px; }
+  .intro { grid-column: 1 / -1; padding-top: calc(5.6vw + 18px); padding-bottom: 8px; }  /* clear the f's tail */
   .lede { max-width: none; }
   .garden { grid-row: 4; }
   .garden-bed { flex: none; min-height: 0; height: clamp(300px, 84vw, 420px); }

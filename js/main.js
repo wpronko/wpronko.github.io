@@ -43,7 +43,16 @@ if (garden) {
       if (!wide()) return [Math.max(0.02, (left - 6) / w), Math.min(0.98, (right + 6) / w)];
       return [(left + (right - left) * 0.47) / w, Math.min(0.985, (right + 30) / w)];
     };
-    mountGarden(garden, { soil: '#bfe6d2', plot });
+    // On wide screens the flowers are drawn in front of "Portfolio" and may rise
+    // over its foot, but no higher than about a third of the way up its x-height.
+    const word = front.querySelector('.plate-mark svg');
+    const ceiling = (canvas) => {
+      if (!wide() || !word) return null;
+      const b = word.getBoundingClientRect(), vb = word.viewBox.baseVal;
+      const k = b.height / vb.height;  // px per font unit; the viewBox's y=0 is the baseline
+      return b.top - vb.y * k - 300 * k - canvas.top;  // x-height is ~900 units
+    };
+    mountGarden(garden, { soil: '#bfe6d2', plot, ceiling });
   });
 }
 
