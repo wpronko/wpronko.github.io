@@ -12,7 +12,7 @@ import { mountGarden } from './garden/garden.js';
 import { mountChess } from './chess/chess-app.js';
 import { mountPlayground } from './fourier/playground.js';
 
-// Where this script lives; the worker and the puzzle set sit next to it.
+// Where this script lives; the puzzle set sits next to it.
 const here = (document.currentScript && document.currentScript.src) || location.href;
 const asset = (name) => new URL(name, here).href;
 
@@ -50,7 +50,7 @@ if (garden) {
 const chessEl = document.querySelector('[data-chess]');
 whenNear(chessEl, () => start('chess', () => {
   try {
-    mountChess(chessEl, { workerUrl: asset('chess-worker.js'), corpusUrl: asset('corpus.js') });
+    mountChess(chessEl, { puzzlesUrl: asset('puzzles.js') });
   } catch (err) {
     chessEl.innerHTML = '<p class="game-nojs">The chess board failed to load. Sorry about that; the rest of the page still works.</p>';
     throw err;

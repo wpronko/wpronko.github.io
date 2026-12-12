@@ -8,7 +8,8 @@
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/base.css">
 <style>
-  body { background: var(--paper); }
+  html, body { background: var(--paper); }
+  html { --sb-track: var(--paper); }
   .sheet { max-width: 820px; margin: 28px auto 60px; background: var(--cream); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: clamp(22px, 5vw, 54px); }
   .bar { max-width: 820px; margin: 18px auto 0; padding: 0 4px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 15px; }
   header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; border-bottom: 4px double var(--ink); padding-bottom: 14px; }
@@ -46,7 +47,7 @@
   <div class="entry"><b>Arapahoe Community College</b><span class="when">2023–2026</span><span class="sub">A.S. General Studies. President's List, 2024 and 2025.</span></div>
 
   <h2>Projects</h2>
-  <div class="entry"><b>EvilBunnynator</b>, C++20 chess engine<span class="when">2026</span>
+  <div class="entry"><span><b>EvilBunnynator</b>, C++20 chess engine</span><span class="when">2026</span>
     <ul>
       <li>UCI engine with magic-bitboard legal move generation and a perft harness for checking it.</li>
       <li>Alpha-beta search with iterative deepening, quiescence search, static exchange evaluation and time management.</li>
@@ -54,18 +55,18 @@
       <li>Material-aware draw scoring, so the engine avoids draws when ahead and seeks them when behind.</li>
     </ul>
   </div>
-  <div class="entry"><b>python-chess-engine</b>, Python chess engine<span class="when">2025–2026</span>
+  <div class="entry"><span><b>python-chess-engine</b>, Python chess engine</span><span class="when">2025–2026</span>
     <ul>
       <li>Bitboards, Zobrist hashing, transposition table, SEE move ordering, Polyglot opening books and NNUE evaluation.</li>
       <li>Root-level aggression tie-breaker: among moves within a set margin of the best, plays the most aggressive.</li>
     </ul>
   </div>
-  <div class="entry"><b>pyfuscator</b>, Python obfuscator in Java<span class="when">2024–2025</span>
+  <div class="entry"><span><b>pyfuscator</b>, Python obfuscator in Java</span><span class="when">2024–2025</span>
     <ul>
       <li>Renames identifiers on the Python syntax tree (exported as JSON) using LEGB scope analysis, including <code>global</code>, <code>nonlocal</code> and lambdas; built with Maven.</li>
     </ul>
   </div>
-  <div class="entry"><b>fourier-regression</b>, least-squares Fourier fitting<span class="when">2026</span>
+  <div class="entry"><span><b>fourier-regression</b>, least-squares Fourier fitting</span><span class="when">2026</span>
     <ul>
       <li>Fits Fourier series of 1–20 harmonics to a mouse-drawn curve via the normal equations and compares fits by RMSE and R².</li>
     </ul>

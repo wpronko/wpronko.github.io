@@ -59,8 +59,8 @@
 .turn { flex: none; width: 18px; height: 18px; margin-top: 3px; border: 2px solid var(--ink); }
 .turn.w { background: var(--cream); border-radius: 50%; }
 .turn.b { background: var(--ink); }
-.odd-pick { display: grid; gap: 4px; font-size: 14px; }
-.odd-pick select { background: var(--cream); border: 2px solid var(--ink); padding: 5px; }
+.odd-pick { display: flex; align-items: center; gap: 10px; font-size: 14.5px; }
+.odd-pick select { min-width: 0; background: var(--cream); border: 2px solid var(--ink); padding: 5px 6px; font-size: 14.5px; }
 .game-feedback { min-height: 2.6em; font-size: 15.5px; }
 .game-feedback[data-tone="good"] { color: var(--teal-ink); font-weight: 650; }
 .game-feedback[data-tone="bad"] { color: var(--red-ink); }
@@ -74,12 +74,14 @@
 .game-moves { font-family: var(--mono); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 2px 12px; min-height: 1.4em; }
 .game-moves span { color: var(--ink-2); }
 .game-source { font-size: 13.5px; color: var(--ink-2); margin-top: auto; }
+.game-themes { display: block; margin-top: 2px; font-family: var(--mono); font-size: 12.5px; }
 .game-setup { font-size: 14px; }
 .game-setup summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 .game-setup form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
 .game-setup label { font-family: var(--mono); font-size: 12.5px; }
 .game-setup input { flex: 1 1 180px; min-width: 0; font: 12.5px var(--mono); padding: 5px; border: 2px solid var(--ink); background: #fff; }
-.game-setup button { border: 2px solid var(--ink); background: var(--cream); padding: 4px 10px; }
+.game-setup button { border: 2px solid var(--ink); background: var(--cream); padding: 4px 10px; font-size: 14px; font-weight: 600; }
+.game-setup button:hover { background: var(--yellow); }
 .game-error { color: var(--red-ink); margin-top: 6px; font-size: 13.5px; }
 .game.is-busy .board { opacity: .75; }
 

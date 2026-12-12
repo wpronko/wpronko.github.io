@@ -77,6 +77,13 @@ export class Board {
 
   setOrientation(c) { if (c !== this.orientation) this.flip(); }
 
+  // Drop a half-made move (selection, open promotion picker) when the
+  // position is replaced, so it can't land on the next one.
+  cancel() {
+    this.selected = null;
+    this._promoDone?.(null);
+  }
+
   set(board, marks = {}, anim = null) {
     const before = anim ? this.rectOf(anim.from) : null;
     this.position = board;
@@ -175,7 +182,8 @@ export class Board {
         box.append(b);
       }
       const cancel = (e) => { if (e.key === 'Escape') done(null); };
-      const done = (v) => { box.remove(); document.removeEventListener('keydown', cancel, true); resolve(v); };
+      const done = (v) => { box.remove(); document.removeEventListener('keydown', cancel, true); this._promoDone = null; resolve(v); };
+      this._promoDone = done;
       document.addEventListener('keydown', cancel, true);
       this.el.append(box);
       box.querySelector('button').focus();

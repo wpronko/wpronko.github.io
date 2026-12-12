@@ -1,7 +1,7 @@
 // Fourier playground UI: draw a closed shape (or pick one) and watch it
 // rebuilt from its largest Fourier terms, drawn as chained circles.
 import { resample, dft, byAmplitude, evaluate, energyShare } from './fourier.js';
-import { V_PATH, RABBIT, STAR } from './paths.js';
+import { MARK_PATH, RABBIT, STAR } from './paths.js';
 
 const N = 256;
 const STEPS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64, 96, 128, 256];
@@ -36,7 +36,7 @@ export class Playground {
     this.trace = [];
     this.range.max = String(STEPS.length - 1);
     this.range.value = String(STEPS.indexOf(24));
-    this.presets = { v: () => svgPathPoints(V_PATH), rabbit: () => RABBIT, star: () => STAR };
+    this.presets = { p: () => svgPathPoints(MARK_PATH), rabbit: () => RABBIT, star: () => STAR };
     this.raw = this.presets.rabbit();
     this.fit = true;
     this.bind();
