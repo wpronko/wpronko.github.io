@@ -1,0 +1,3 @@
+/* The garden canvas itself; layout lives in layout.css (.garden, .garden-bed, .garden-bar). */
+.garden-bed canvas { cursor: pointer; }
+.garden-bed canvas:focus-visible { outline: 3px solid var(--blue); outline-offset: -6px; }

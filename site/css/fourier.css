@@ -1,0 +1,35 @@
+.fourier-band { background: var(--blush); border-block: 2px solid var(--ink); padding: clamp(32px, 5vw, 60px) 0; }
+.fourier-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+.fourier-text { grid-column: 1 / span 5; display: grid; gap: 12px; max-width: 54ch; }
+.fourier-text h3 { margin-bottom: 4px; }
+.fourier-ctl { display: grid; gap: 12px; margin-top: 8px; border-top: 2px solid var(--ink); padding-top: 14px; }
+.fourier-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.fourier-presets button { background: var(--cream); border: 2px solid var(--ink); padding: 5px 11px; font-size: 14.5px; font-weight: 600; }
+.fourier-presets button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+.fourier-presets button:hover:not([aria-pressed="true"]) { background: var(--yellow); }
+.fourier-range { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; }
+.fourier-range input { flex: 1; accent-color: var(--blue); }
+.fourier-readout { min-height: 1.5em; }
+.fourier-ctl .btn-text { justify-self: start; }
+.fourier-stage { grid-column: 6 / -1; position: relative; }
+.fourier-stage canvas {
+  width: 100%; height: clamp(320px, 38vw, 480px);
+  background-color: var(--cream);
+  background-image: linear-gradient(rgba(51, 93, 255, .13) 1px, transparent 1px), linear-gradient(90deg, rgba(51, 93, 255, .13) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* how the garden grows */
+.grow-note { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-top: clamp(50px, 6vw, 80px); align-items: center; }
+.grow-fig { grid-column: 1 / -1; }
+.grow-fig img { width: 100%; height: auto; border-bottom: 2px solid var(--ink); }
+.grow-text { grid-column: 3 / span 8; display: grid; gap: 12px; }
+.grow-text h3 { font-size: 30px; }
+
+@media (max-width: 860px) {
+  .fourier-text, .fourier-stage, .grow-text { grid-column: 1 / -1; }
+}
